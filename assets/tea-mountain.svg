@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" preserveAspectRatio="none" role="img" aria-label="茶山背景">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dfe6cf" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#506d54" stop-opacity=".34"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="520" fill="url(#sky)"/>
+  <path fill="#9aaf75" opacity=".35" d="M0 280c130-70 232-96 374-58 106 28 169 95 290 84 121-10 190-94 320-104 166-13 270 84 456 34v284H0V280Z"/>
+  <path fill="#547255" opacity=".34" d="M0 350c178-88 297-60 434-32 129 27 217 8 322-35 118-48 224-36 328 20 98 53 219 75 356 15v202H0V350Z"/>
+  <path fill="none" stroke="#f7f4ea" stroke-opacity=".52" stroke-width="5" d="M30 407c180-52 340-48 520-3s343 45 516 0 264-42 354-5"/>
+  <path fill="none" stroke="#f7f4ea" stroke-opacity=".38" stroke-width="4" d="M0 456c195-40 362-38 536 4 151 36 315 33 481-8 165-41 305-34 423 6"/>
+  <path fill="none" stroke="#263b33" stroke-opacity=".18" stroke-width="3" d="M84 382c88-24 164-23 246 3M730 365c88-29 164-27 250 2M1070 382c92 24 176 22 252-8"/>
+</svg>

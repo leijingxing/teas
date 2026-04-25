@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="红茶">
+  <circle cx="32" cy="32" r="29" fill="#eab09c"/>
+  <path fill="#b64231" d="M18 42c4-16 15-26 31-28 0 16-9 29-23 34-6 2-10 0-8-6Z"/>
+  <path fill="none" stroke="#ffd2bd" stroke-linecap="round" stroke-width="3" d="M24 43c8-11 15-18 22-24"/>
+</svg>

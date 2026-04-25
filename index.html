@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国茶泡法实验室</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="中国茶泡法实验室首页">
+        <img src="assets/tea-leaf.svg" alt="" />
+        <span>茶法实验室</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#atlas">茶类</a>
+        <a href="#spectrum">茶汤</a>
+        <a href="#guide">泡法</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="mountain" src="assets/tea-mountain.svg" alt="" />
+        <div class="hero-copy">
+          <p class="eyebrow">6 大基本茶类 + 再加工茶</p>
+          <h1 id="hero-title">中国茶泡法实验室</h1>
+          <p class="hero-text">
+            从水温、投茶量、首泡时间到茶汤颜色，把复杂茶法压缩成一张可操作的动态茶席。
+          </p>
+          <div class="hero-actions" aria-label="页面跳转">
+            <a class="primary-action" href="#guide">进入教程</a>
+            <a class="ghost-action" href="#atlas">查看茶类图谱</a>
+          </div>
+        </div>
+
+        <section class="brew-stage" aria-label="拟态泡茶演示">
+          <div class="stage-topline">
+            <div>
+              <span class="stage-label">当前茶类</span>
+              <strong id="activeTeaName">绿茶</strong>
+            </div>
+            <button class="brew-action" id="brewButton" type="button" aria-label="开始冲泡演示">
+              <img src="assets/kettle.svg" alt="" />
+              <span>开始冲泡</span>
+            </button>
+          </div>
+
+          <div class="tea-switcher" id="teaSwitcher" aria-label="选择茶类"></div>
+
+          <div class="brew-workbench">
+            <div class="scene-column">
+              <div class="gaiwan-scene" id="gaiwanScene">
+                <div class="scene-orbit" aria-hidden="true"></div>
+                <div class="kettle-motion" aria-hidden="true">
+                  <img src="assets/kettle.svg" alt="" />
+                </div>
+                <div class="water-ribbon" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="steam steam-one"></div>
+                <div class="steam steam-two"></div>
+                <div class="steam steam-three"></div>
+                <div class="pour-stream" aria-hidden="true"></div>
+                <img class="gaiwan" src="assets/gaiwan.svg" alt="" />
+                <div class="gaiwan-lid-lift" aria-hidden="true"></div>
+                <div class="tea-liquid" aria-hidden="true"></div>
+                <div class="tea-leaves" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="outflow" aria-hidden="true"></div>
+                <div class="fair-cup" aria-hidden="true">
+                  <span></span>
+                </div>
+              </div>
+
+              <div class="brew-meter">
+                <div class="meter-row">
+                  <span id="brewPhase">温杯</span>
+                  <strong id="brewCountdown">准备</strong>
+                </div>
+                <div class="meter-track" aria-hidden="true">
+                  <span id="brewProgress"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="simulator-console" aria-label="泡茶参数模拟器">
+              <div class="sensor-grid">
+                <div class="sensor">
+                  <span>萃取</span>
+                  <strong id="extractScore">72</strong>
+                </div>
+                <div class="sensor">
+                  <span>香气</span>
+                  <strong id="aromaScore">86</strong>
+                </div>
+                <div class="sensor">
+                  <span>苦涩</span>
+                  <strong id="bitterScore">18</strong>
+                </div>
+              </div>
+
+              <div class="control-panel">
+                <label>
+                  <span>水温 <strong id="paramTemp">82C</strong></span>
+                  <input id="tempControl" type="range" min="70" max="100" value="82" />
+                </label>
+                <label>
+                  <span>浸泡 <strong id="paramTime">45s</strong></span>
+                  <input id="timeControl" type="range" min="8" max="180" value="45" />
+                </label>
+                <label>
+                  <span>投茶 <strong id="paramLeaf">3.0g</strong></span>
+                  <input id="leafControl" type="range" min="2" max="9" step="0.5" value="3" />
+                </label>
+              </div>
+
+              <div class="vessel-row" aria-label="选择茶具">
+                <button type="button" data-vessel="glass" aria-pressed="false">玻璃杯</button>
+                <button type="button" data-vessel="gaiwan" aria-pressed="true">盖碗</button>
+                <button type="button" data-vessel="pot" aria-pressed="false">紫砂壶</button>
+                <button type="button" data-vessel="boil" aria-pressed="false">煮茶壶</button>
+              </div>
+
+              <div class="scene-controls" aria-label="手动演示步骤">
+                <button type="button" data-demo="pour">注水</button>
+                <button type="button" data-demo="steep">浸泡</button>
+                <button type="button" data-demo="serve">出汤</button>
+              </div>
+
+              <p class="brew-diagnosis" id="brewDiagnosis">参数稳定，适合清爽出汤。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="atlas section-band" id="atlas" aria-labelledby="atlas-title">
+        <div class="section-heading">
+          <p class="eyebrow">Tea Atlas</p>
+          <h2 id="atlas-title">茶类图谱</h2>
+        </div>
+        <div class="oxidation-axis" aria-label="氧化和发酵程度示意">
+          <span>清鲜</span>
+          <div class="axis-line"><i></i></div>
+          <span>陈醇</span>
+        </div>
+        <section class="spectrum-lab" id="spectrum" aria-labelledby="spectrum-title">
+          <div>
+            <p class="eyebrow">Liquor Spectrum</p>
+            <h3 id="spectrum-title">茶汤色谱轴</h3>
+            <p id="spectrumCopy">点击色谱节点，观察茶汤颜色、萃取倾向和泡法参数同步变化。</p>
+          </div>
+          <div class="spectrum-panel">
+            <div class="spectrum-axis" id="spectrumAxis" aria-label="茶汤色谱交互轴"></div>
+            <div class="spectrum-readout">
+              <span id="spectrumName">绿茶</span>
+              <strong id="spectrumTone">浅绿明亮</strong>
+            </div>
+          </div>
+        </section>
+        <div class="tea-grid" id="teaGrid"></div>
+        <article class="tea-detail" id="teaDetail" aria-live="polite"></article>
+      </section>
+
+      <section class="guide section-band dark-band" id="guide" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <p class="eyebrow">Brewing Guide</p>
+          <h2 id="guide-title">泡茶教程</h2>
+        </div>
+        <div class="guide-layout">
+          <aside class="guide-panel">
+            <img src="assets/gaiwan.svg" alt="" />
+            <h3 id="guideTeaName">绿茶</h3>
+            <p id="guideSummary">低温快出，保留鲜爽和清香。</p>
+            <dl>
+              <div>
+                <dt>适合器具</dt>
+                <dd id="guideWare">玻璃杯、盖碗</dd>
+              </div>
+              <div>
+                <dt>可冲泡</dt>
+                <dd id="guideInfusions">3-4 泡</dd>
+              </div>
+            </dl>
+          </aside>
+          <div class="steps" id="stepsList"></div>
+        </div>
+      </section>
+    </main>
+
+
+
+    <script src="app.js"></script>
+  </body>
+</html>
